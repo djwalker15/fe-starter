@@ -5,4 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: { port: 5173 },
   preview: { port: 4173 },
+  test: {
+    environment: "jsdom",        // DOM APIs for React Testing Library
+    globals: true,                // provide global expect/describe/it
+    setupFiles: ["./src/setupTests.ts"], // load jest-dom & matchers
+    css: true,                    // allow importing CSS in components
+  },
 });

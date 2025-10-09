@@ -11,7 +11,7 @@ env:
   REGION: ${{ vars.GCP_REGION || 'us-central1' }}
   SERVICE: ${{ vars.CLOUD_RUN_SERVICE || 'react-ts-starter' }}
   REPO: ${{ vars.ARTIFACT_REPO || 'docker' }}
-  IMAGE: ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPO }}/${{ env.SERVICE }}:${{ github.sha }}
+  IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REPO }}/${{ vars.CLOUD_RUN_SERVICE }}:${{ github.sha }}
 
 jobs:
   ci:
@@ -43,7 +43,7 @@ jobs:
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
-          project_id: ${{ env.PROJECT_ID }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
 
       - uses: google-github-actions/setup-gcloud@v2
 
